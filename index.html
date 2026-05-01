@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockWise Advanced Intelligence - Premium SDE Platform</title>
+    <!-- Modern Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- 1. Real-Time Market Ticker Ribbon (Ultra-Premium) -->
+    <div id="live-ticker-ribbon" class="ticker-ribbon">
+      <div class="ticker-track" id="ticker-scroll-track">
+        <!-- Javascript dynamically scrolls repeating real-time price updates -->
+      </div>
+    </div>
+
+    <!-- 2. Authentication Portal Overlay -->
+    <div id="auth-portal" class="portal-overlay">
+      <div class="auth-box">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h2>StockWise AI Portal</h2>
+          <p id="auth-subtitle">Welcome to the advanced terminal. Sign in to proceed.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="btn-toggle-signin" class="auth-tab active">Sign In</button>
+          <button id="btn-toggle-signup" class="auth-tab">Sign Up</button>
+        </div>
+
+        <form id="form-auth" class="auth-form">
+          <div class="form-group" id="group-fullname" style="display: none;">
+            <label for="auth-fullname">Full Name</label>
+            <input type="text" id="auth-fullname" class="form-control" placeholder="Jane Doe">
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Account Email</label>
+            <input type="email" id="auth-email" class="form-control" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Secret Password</label>
+            <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-block">Launch Terminal</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 3. Dynamic Application Dashboard Interface -->
+    <div id="app-dashboard" style="display: none;">
+      <!-- Sidebar Navigation Panel -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="brand-info">
+            <h2>StockWise</h2>
+            <span class="brand-subtitle">Level III Terminal</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-btn active" data-tab="portfolio">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            Overview & Portfolio
+          </button>
+          <button class="nav-btn" data-tab="market">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/></svg>
+            Terminal Trading
+          </button>
+          <button class="nav-btn" data-tab="ai-studio">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 19-3.5-3.5"/><circle cx="11" cy="11" r="6"/><path d="M11 5v2"/><path d="M11 15v2"/></svg>
+            AI Forecasting Lab
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-pill">
+            <div class="user-avatar" id="current-user-avatar">J</div>
+            <div class="user-details">
+              <span class="user-name" id="current-user-name">Active Session</span>
+              <span class="user-role">SDE & Quantitative Tester</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn btn-outline btn-block" style="margin-top: 12px;">End Session</button>
+        </div>
+      </aside>
+
+      <!-- Main Application Contents Area -->
+      <main class="main-content">
+        <!-- Header area -->
+        <header class="content-header">
+          <div class="header-welcome">
+            <span class="welcome-label">IntelliSense Portfolio Engine</span>
+            <h1 id="page-title">Digital Portfolio Analytics</h1>
+          </div>
+          <div class="header-meta">
+            <div class="wallet-stat">
+              <span class="wallet-label">Available Liquidity</span>
+              <span class="wallet-val" id="user-balance-header">$10,000.00</span>
+            </div>
+            <span class="data-tag glowing">5Y Historical Dataset</span>
+          </div>
+        </header>
+
+        <!-- Main Dynamic Tabs Pane Workspace -->
+        <div id="tab-content" class="tab-pane-container">
+
+          <!-- TAB 1: OVERVIEW & PORTFOLIO -->
+          <section id="portfolio-tab" class="tab-pane active">
+            <!-- Balance and Net Worth Metric Dashboard -->
+            <div class="stats-row">
+              <div class="stat-card glowing-blue">
+                <div class="stat-header">
+                  <span class="stat-label">Net Worth</span>
+                  <div class="stat-icon purple">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17H9"/><path d="M12 13H9"/><path d="M15 9H9"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value" id="portfolio-net-worth">$10,000.00</div>
+                <div class="stat-footer">Liquid balance + active assets value</div>
+              </div>
+              <div class="stat-card glowing-green">
+                <div class="stat-header">
+                  <span class="stat-label">Stock Value</span>
+                  <div class="stat-icon blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value" id="portfolio-invested-val">$0.00</div>
+                <div class="stat-footer">Total market evaluation of owned shares</div>
+              </div>
+              <div class="stat-card glowing-purple">
+                <div class="stat-header">
+                  <span class="stat-label">All-Time Yield</span>
+                  <div class="stat-icon green">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value positive" id="portfolio-profit-pct">+0.00%</div>
+                <div class="stat-footer">Net trading return trajectory</div>
+              </div>
+            </div>
+
+            <!-- Active owned assets data panel -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Your Premium Holding Distribution</h3>
+                <p class="panel-desc">Visual distribution metrics and quick sale console.</p>
+              </div>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Company Asset</th>
+                      <th>Owned Units</th>
+                      <th>Weighted Avg In</th>
+                      <th>Market Value</th>
+                      <th>Real-Time P/L</th>
+                      <th>Quick Execution</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portfolio-tbody">
+                    <!-- Javascript populates table -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- News sentiment engine & transaction logging -->
+            <div class="panel-duo">
+              <!-- Live Sentiment Feed -->
+              <div class="panel small-panel news-panel">
+                <div class="panel-header">
+                  <h3>Real-Time Sentiment AI Feed</h3>
+                  <p class="panel-desc">Simulated real-world news alerts that alter asset prices dynamically.</p>
+                </div>
+                <div class="news-ticker" id="news-events-feed">
+                  <!-- Javascript dynamically inserts rolling breaking news -->
+                </div>
+                <button id="btn-trigger-news" class="btn btn-outline btn-block">Simulate Next Market Shock</button>
+              </div>
+
+              <!-- History log -->
+              <div class="panel large-panel">
+                <div class="panel-header">
+                  <h3>Master Transaction Ledger</h3>
+                  <p class="panel-desc">Immutable chronological log of active session trades.</p>
+                </div>
+                <div class="history-list" id="transaction-history-list">
+                  <!-- Log entries dynamically added -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: TERMINAL TRADING -->
+          <section id="market-tab" class="tab-pane">
+            <div class="market-view-grid">
+              <!-- Grid of available assets -->
+              <div class="assets-listing">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3>Explore Digital Assets</h3>
+                    <p class="panel-desc">Click any asset to map live charts and manage purchase orders.</p>
+                  </div>
+                  <div class="asset-grid" id="market-assets-grid">
+                    <!-- Injected via javascript -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- High-Fidelity workspace and interactive tools -->
+              <div class="trade-workspace">
+                <div class="panel fill-panel">
+                  <div class="panel-header trade-chart-header">
+                    <div>
+                      <h3 id="market-selected-title">Asset Market Overview</h3>
+                      <p id="market-selected-desc" class="panel-desc">Custom interactive canvas line charts with Bollinger overlay.</p>
+                    </div>
+                    <div class="chart-options-row">
+                      <span class="legend-item"><span class="bullet raw"></span> 5Y Trace</span>
+                      <div class="chart-toggles">
+                        <label class="toggle-control">
+                          <input type="checkbox" id="chk-bollinger-bands" checked> Bollinger Bounds
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Charts canvas visualizer -->
+                  <div class="canvas-chart-container" id="market-chart-wrapper">
+                    <canvas id="market-chart" width="720" height="340"></canvas>
+                    <div id="chart-tooltip" class="chart-hover-tooltip" style="display: none;"></div>
+                  </div>
+
+                  <!-- Responsive Trade Desk -->
+                  <div class="trading-desk">
+                    <div class="desk-info">
+                      <span class="desk-lbl">Owned Volume</span>
+                      <span id="trade-owned-shares" class="desk-val">0 units</span>
+                    </div>
+                    <div class="desk-info">
+                      <span class="desk-lbl">Unit Quote Price</span>
+                      <span id="trade-unit-price" class="desk-val">$0.00</span>
+                    </div>
+                    <div class="desk-controls">
+                      <div class="form-group">
+                        <label for="trade-shares-qty">Volume</label>
+                        <input type="number" id="trade-shares-qty" min="1" max="1000" value="1" class="form-control">
+                      </div>
+                      <button id="btn-market-buy" class="btn btn-green">Instant Buy</button>
+                      <button id="btn-market-sell" class="btn btn-red">Liquidate Sell</button>
+                    </div>
+                  </div>
+
+                  <div id="trade-status-msg" class="trade-status-box" style="display: none;">Execution finished.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: AI FORECASTING LAB -->
+          <section id="ai-studio-tab" class="tab-pane">
+            <div class="prediction-grid">
+              <!-- Controls Sidebar -->
+              <div class="prediction-controls">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3>Predictive AI Sandbox</h3>
+                    <p class="panel-desc">Deploy time-series forecasting engines over clean historical datasets.</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ai-company-select">Forecast Asset</label>
+                    <select id="ai-company-select" class="form-control">
+                      <!-- Populated via script -->
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ai-model-select">ML Algorithm Structure</label>
+                    <select id="ai-model-select" class="form-control">
+                      <option value="lstm">LSTM Recurrent Architecture</option>
+                      <option value="xgboost">Gradient Boosting Regression</option>
+                      <option value="arima">ARIMA AutoRegressive Engine</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ai-horizon-slider">Forecast Span</label>
+                    <div class="slider-wrapper">
+                      <input type="range" id="ai-horizon-slider" min="7" max="180" step="1" value="30">
+                      <span class="slider-value" id="ai-horizon-val">30 Days Horizon</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ai-hyper-slider">AI Volatility Factor</label>
+                    <div class="slider-wrapper">
+                      <input type="range" id="ai-hyper-slider" min="10" max="150" step="5" value="50">
+                      <span class="slider-value" id="ai-hyper-val">50% Dispersion</span>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary btn-block" id="btn-ai-predict">Simulate Forecast Path</button>
+                </div>
+
+                <!-- Signal ratings rating summary -->
+                <div class="panel insight-panel">
+                  <div class="panel-header">
+                    <h3>AI Rating Recommendation</h3>
+                    <p class="panel-desc">Calculated quantitative scores</p>
+                  </div>
+                  <div class="signal-gauge">
+                    <span class="gauge-label">Consensus Score</span>
+                    <span id="consensus-signal-label" class="gauge-value hold">HOLD</span>
+                  </div>
+                  <div class="insight-list">
+                    <div class="insight-item">
+                      <span class="in-label">Stochastic RSI</span>
+                      <span id="ai-stat-rsi" class="in-val">52.4</span>
+                    </div>
+                    <div class="insight-item">
+                      <span class="in-label">MACD Signal Line</span>
+                      <span id="ai-stat-macd" class="in-val">+2.12</span>
+                    </div>
+                    <div class="insight-item">
+                      <span class="in-label">Calculated EMA Line</span>
+                      <span id="ai-stat-ema" class="in-val">$0.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Custom AI output Visualizer Chart -->
+              <div class="prediction-visualization">
+                <div class="panel fill-panel">
+                  <div class="panel-header prediction-chart-header">
+                    <div>
+                      <h3 id="ai-chart-title">Direct Time-Series Projection Line</h3>
+                      <p class="panel-desc">Displays algorithmic prediction along with a shaded confidence interval region.</p>
+                    </div>
+                    <div class="chart-legend">
+                      <span class="legend-item"><span class="bullet raw"></span> 5Y Trace</span>
+                      <span class="legend-item"><span class="bullet forecast"></span> Forecast Wave</span>
+                    </div>
+                  </div>
+
+                  <div class="canvas-chart-container" id="ai-chart-wrapper">
+                    <canvas id="ai-chart" width="700" height="420"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Master Frontend Script Module Entry -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
